@@ -8,7 +8,7 @@ There are two categories of RoleFlags:
 * MANAGEMENT: This should be used for administrational actions, like trusting players etc.
 ```
         try {
-            landsIntegration.registerFlag(new RoleFlag(ChestProtect.getPlugin(), RoleFlag.Category.MANAGEMENT, "chestprotect_lock", true, false))
+            landsIntegration.registerFlag(new RoleFlag(ChestProtect.getPlugin(), RoleFlag.Category.MANAGEMENT, "chestprotect-lock", true, false))
                     .setIcon(new ItemStack(Material.CHEST))
                     .setDisplayName("Displayname for GUI menu")
                     .setDescription("Description for GUI menu");
@@ -23,7 +23,7 @@ Class: https://github.com/Angeschossen/LandsAPI/blob/master/src/main/java/me/ang
 These need to be used for natural flags, like snow melting etc.
 ```
         try {
-            landsIntegration.registerFlag(new LandFlag(ChestProtect.getPlugin(), "some_flag"));
+            landsIntegration.registerFlag(new LandFlag(ChestProtect.getPlugin(), "some-flag"));
         } catch (FlagConflictException | IllegalArgumentException e) {
             e.printStackTrace(); // conflict or invalid name
         }
