@@ -1,12 +1,26 @@
-Read first: https://github.com/Angeschossen/LandsAPI#implementing-lands
+Read first: https://github.com/Angeschossen/LandsAPI#implementing-lands \
 Example code snippets are taken from the plugin ChestProtect.
 
-### Creating a new Flag
+### RoleFlag
+These need to be used for actions that involve players.
+There are two categories of RoleFlags:
+* ACTION: This should be used for physical actions, like block breaking etc.
+* MANAGEMENT: This should be used for administrational actions, like trusting players etc.
 ```
         try {
             landsIntegration.registerFlag(new RoleFlag(ChestProtect.getPlugin(), RoleFlag.Category.MANAGEMENT, "chestprotect_lock", true, false))
                     .setWarState(true)
                     .setIcon(new ItemStack(Material.CHEST));
+        } catch (FlagConflictException | IllegalArgumentException e) {
+            e.printStackTrace(); // conflict or invalid name
+        }
+```
+
+### LandFlag
+These need to be used for natural flags, like snow melting etc.
+```
+        try {
+            landsIntegration.registerFlag(new LandFlag(ChestProtect.getPlugin(), "object_break"));
         } catch (FlagConflictException | IllegalArgumentException e) {
             e.printStackTrace(); // conflict or invalid name
         }
