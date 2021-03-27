@@ -23,7 +23,7 @@ Class: https://github.com/Angeschossen/LandsAPI/blob/master/src/main/java/me/ang
 These need to be used for natural flags, like snow melting etc.
 ```
         try {
-            landsIntegration.registerFlag(new LandFlag(ChestProtect.getPlugin(), "object_break"));
+            landsIntegration.registerFlag(new LandFlag(ChestProtect.getPlugin(), "some_flag"));
         } catch (FlagConflictException | IllegalArgumentException e) {
             e.printStackTrace(); // conflict or invalid name
         }
