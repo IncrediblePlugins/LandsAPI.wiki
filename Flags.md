@@ -7,7 +7,7 @@ There are two categories of RoleFlags:
 * MANAGEMENT: This should be used for administrational actions, like trusting players etc.
 ```
         try {
-            landsIntegration.registerFlag(new RoleFlag(yourPlugin, RoleFlag.Category.MANAGEMENT, "chestprotect-lock", true, false))
+            landsIntegration.registerFlag(new RoleFlag(yourPlugin, RoleFlag.Category.MANAGEMENT, "unique-flag-name", true, false))
                     .setIcon(new ItemStack(Material.CHEST))
                     .setDisplayName("Displayname for GUI menu")
                     .setDescription("Description for GUI menu");
@@ -22,7 +22,7 @@ Class: https://github.com/Angeschossen/LandsAPI/blob/master/src/main/java/me/ang
 These need to be used for natural flags, like snow melting etc.
 ```
         try {
-            landsIntegration.registerFlag(new LandFlag(yourPlugin, "some-flag"));
+            landsIntegration.registerFlag(new LandFlag(yourPlugin, "unique-flag-name-2"));
         } catch (FlagConflictException | IllegalArgumentException e) {
             e.printStackTrace(); // conflict or invalid name
         }
@@ -32,5 +32,5 @@ Class: https://github.com/Angeschossen/LandsAPI/blob/master/src/main/java/me/ang
 
 ### Getting a flag
 ```
-Flag flag = Flags.get("chestprotect_lock");
+Flag flag = Flags.get("unique-flag-name");
 ```
