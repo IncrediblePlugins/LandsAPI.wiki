@@ -15,6 +15,8 @@ There are two categories of RoleFlags:
             e.printStackTrace(); // conflict or invalid name
         }
 ```
+Class: https://github.com/Angeschossen/LandsAPI/blob/master/src/main/java/me/angeschossen/lands/api/flags/types/RoleFlag.java 
+
 
 ### LandFlag
 These need to be used for natural flags, like snow melting etc.
@@ -25,6 +27,8 @@ These need to be used for natural flags, like snow melting etc.
             e.printStackTrace(); // conflict or invalid name
         }
 ```
+Class: https://github.com/Angeschossen/LandsAPI/blob/master/src/main/java/me/angeschossen/lands/api/flags/types/LandFlag.java
+
 
 ### Getting a flag
 ```
