@@ -9,8 +9,9 @@ There are two categories of RoleFlags:
 ```
         try {
             landsIntegration.registerFlag(new RoleFlag(ChestProtect.getPlugin(), RoleFlag.Category.MANAGEMENT, "chestprotect_lock", true, false))
-                    .setWarState(true)
-                    .setIcon(new ItemStack(Material.CHEST));
+                    .setIcon(new ItemStack(Material.CHEST))
+                    .setDisplayName("Displayname for GUI menu")
+                    .setDescription("Description for GUI menu");
         } catch (FlagConflictException | IllegalArgumentException e) {
             e.printStackTrace(); // conflict or invalid name
         }
