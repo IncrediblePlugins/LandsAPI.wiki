@@ -1,4 +1,4 @@
-Read first: https://github.com/Angeschossen/LandsAPI#implementing-lands \
+Read first: https://github.com/Angeschossen/LandsAPI#implementing-lands 
 
 ### RoleFlag
 These need to be used for actions that involve players.
