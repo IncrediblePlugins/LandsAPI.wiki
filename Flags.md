@@ -1,3 +1,4 @@
+Read first: https://github.com/Angeschossen/LandsAPI#implementing-lands
 Example code snippets are taken from the plugin ChestProtect.
 
 ### Creating a new Flag
