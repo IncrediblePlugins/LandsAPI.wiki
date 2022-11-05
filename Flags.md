@@ -1,4 +1,4 @@
-Read first: https://github.com/Angeschossen/LandsAPI#implementing-lands 
+**All flags must be registered at onLoad, not onEnable.**
 
 ### RoleFlag
 These need to be used for actions that involve players.
