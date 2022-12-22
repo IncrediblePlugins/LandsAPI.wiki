@@ -1,7 +1,7 @@
+### API Usage Exaplained
 [![](https://jitpack.io/v/Angeschossen/LandsAPI.svg)](https://jitpack.io/#Angeschossen/LandsAPI)
 
-
-Include the API with Maven: 
+Include the API with Maven:
 ```xml
 <repositories>
 	<repository>
@@ -14,7 +14,7 @@ Include the API with Maven:
     <dependency>
         <groupId>com.github.angeschossen</groupId>
         <artifactId>LandsAPI</artifactId>
-        <version>INSERT VERSION HERE</version>
+        <version>version</version>
         <scope>provided</scope>
     </dependency>
 </dependencies>
@@ -26,37 +26,55 @@ repositories {
 	maven { url 'https://jitpack.io' }
 }
 dependencies {
-    compileOnly "com.github.angeschossen:LandsAPI:INSERT VERSION HERE"
+    compileOnly "com.github.angeschossen:LandsAPI:version"
 }
 ```
 
+The API is accessible through a implementation of the ``LandsIntegration`` interface.
+It is recommended to bind this instance to a class variable, if possible.
+````
+LandsIntegration api = LandsIntegration.of(plugin);
+````
 
-Alternatively you can download the jar file from here: https://github.com/Angeschossen/LandsAPI/releases
-
-
-## Implementing Lands
-Please make sure to add softdepend: [Lands] to your plugin.yml.
-
-Example:
-
-```
-    private final LandsIntegration landsIntegration;
-
-    public IntegrationExample(Plugin yourPlugin) {
-
-        // view methods of this class: https://github.com/Angeschossen/LandsAPI/blob/4.8.17/src/main/java/me/angeschossen/lands/api/integration/LandsIntegrator.java
-        this.landsIntegration = new LandsIntegration(yourPlugin);
+#### Common Use-Cases
+1. Checking Role-Flag States for Players\
+   Using ``LandWorld`` to check flag states has the benefit that it also checks wilderness flags. Some use cases might not intent that. In this case you can use `api.getArea(location)` and check the flag state of the area instead.
+    ````
+    LandsIntegration api = LandsIntegration.of(plugin);
+    LandWorld world = api.getWorld(world);
+    if (world != null) { // Lands is enabled in this world
+        if (world.hasFlag(player, location, material, Flags.BLOCK_BREAK, false)) {
+            // the player is allowed to break blocks with the given material at the given location
+        } else {
+            // the player isn't allowed to break this block in wilderness or a claimed land at this position
+        }
     }
+    ````
 
-    // just a test
-    void test(Location location) {
-
-    // get a land area from a location
-    final Area area = landsIntegration.getAreaByLoc(location);
-    
-    // check is a location claimed
-    final boolean isClaimed = landsIntegration.isClaimed(location);
-    
+2. Checking Natural-Flag States\
+   ``LandWorld`` does check wilderness and claimed land if applicalable. If you want to
+   limit the check to claimed land, use ``api.getArea(location)`` instead of getting the world.
+    ````
+    LandsIntegration api = LandsIntegration.of(plugin);
+    LandWorld world = api.getWorld(world);
+    if (world != null) { // Lands is enabled in this world
+        if (world.hasNaturalFlag(Flags.MONSTER_SPAWN)) {
+            // monsters are allowed to spawn at this location
+        } else {
+            // they aren't allowed to spawn at this location
+        }
     }
+    ````
+3. Registering your own Flags\
+   This one is simple as well. Just use the factory methods of the needed flag type's interface: RoleFlag.of(...), NaturalFlag.of(...) etc.
 
-```
+    ````
+    LandsIntegration api = LandsIntegration.of(plugin);
+    RoleFlag flag = RoleFlag.of(api, FlagTarget.PLAYER, RoleFlagCategory.ACTION, "flag_name");
+    ````
+   It is recommended to set further attributes.
+    ````
+    flag.setDisplayName("Name")
+        .setIcon(itemstack)
+        .setDescription(description);
+    ````
