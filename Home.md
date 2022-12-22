@@ -39,7 +39,6 @@ LandsIntegration api = LandsIntegration.of(plugin);
 1. Checking Role-Flag States for Players\
    Using ``LandWorld`` to check flag states has the benefit that it also checks wilderness flags. Some use cases might not intent that. In this case you can use `api.getArea(location)` and check the flag state of the area instead.
     ````
-    LandsIntegration api = LandsIntegration.of(plugin);
     LandWorld world = api.getWorld(world);
     if (world != null) { // Lands is enabled in this world
         if (world.hasFlag(player, location, material, Flags.BLOCK_BREAK, false)) {
@@ -54,7 +53,6 @@ LandsIntegration api = LandsIntegration.of(plugin);
    ``LandWorld`` does check wilderness and claimed land if applicalable. If you want to
    limit the check to claimed land, use ``api.getArea(location)`` instead of getting the world.
     ````
-    LandsIntegration api = LandsIntegration.of(plugin);
     LandWorld world = api.getWorld(world);
     if (world != null) { // Lands is enabled in this world
         if (world.hasNaturalFlag(Flags.MONSTER_SPAWN)) {
@@ -68,7 +66,6 @@ LandsIntegration api = LandsIntegration.of(plugin);
    This one is simple as well. Just use the factory methods of the needed flag type's interface: RoleFlag.of(...), NaturalFlag.of(...) etc.
 
     ````
-    LandsIntegration api = LandsIntegration.of(plugin);
     RoleFlag flag = RoleFlag.of(api, FlagTarget.PLAYER, RoleFlagCategory.ACTION, "flag_name");
     ````
    It is recommended to set further attributes.
