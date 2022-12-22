@@ -1,7 +1,16 @@
 ### API Usage Exaplained
 [![](https://jitpack.io/v/Angeschossen/LandsAPI.svg)](https://jitpack.io/#Angeschossen/LandsAPI)
+Include the API using Gradle:
+```groovy
+repositories {
+	maven { url 'https://jitpack.io' }
+}
+dependencies {
+    compileOnly "com.github.angeschossen:LandsAPI:version"
+}
+```
 
-Include the API with Maven:
+Include the API using Maven:
 ```xml
 <repositories>
 	<repository>
@@ -18,16 +27,6 @@ Include the API with Maven:
         <scope>provided</scope>
     </dependency>
 </dependencies>
-```
-
-Include the API with Gradle:
-```groovy
-repositories {
-	maven { url 'https://jitpack.io' }
-}
-dependencies {
-    compileOnly "com.github.angeschossen:LandsAPI:version"
-}
 ```
 
 The API is accessible through a implementation of the ``LandsIntegration`` interface.
