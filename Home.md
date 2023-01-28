@@ -55,7 +55,7 @@ LandsIntegration api = LandsIntegration.of(plugin);
     ````
     LandWorld world = api.getWorld(world);
     if (world != null) { // Lands is enabled in this world
-        if (world.hasNaturalFlag(Flags.MONSTER_SPAWN)) {
+        if (world.hasNaturalFlag(location, Flags.MONSTER_SPAWN)) {
             // monsters are allowed to spawn at this location
         } else {
             // they aren't allowed to spawn at this location
