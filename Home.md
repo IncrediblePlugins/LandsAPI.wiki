@@ -1,8 +1,9 @@
+[![](https://jitpack.io/v/Angeschossen/LandsAPI.svg)](https://jitpack.io/#Angeschossen/LandsAPI)
+
 ### Javadoc
 https://jitpack.io/com/github/angeschossen/LandsAPI/latest/javadoc/
 
 ### API Usage Explained
-[![](https://jitpack.io/v/Angeschossen/LandsAPI.svg)](https://jitpack.io/#Angeschossen/LandsAPI)\
 Include the API using Gradle:
 ```groovy
 repositories {
