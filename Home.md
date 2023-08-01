@@ -1,5 +1,8 @@
-### API Usage Exaplained
-[![](https://jitpack.io/v/Angeschossen/LandsAPI.svg)](https://jitpack.io/#Angeschossen/LandsAPI)
+### Javadoc
+https://jitpack.io/com/github/angeschossen/LandsAPI/latest/javadoc/
+
+### API Usage Explained
+[![](https://jitpack.io/v/Angeschossen/LandsAPI.svg)](https://jitpack.io/#Angeschossen/LandsAPI)\
 Include the API using Gradle:
 ```groovy
 repositories {
@@ -29,7 +32,7 @@ Include the API using Maven:
 </dependencies>
 ```
 
-The API is accessible through a implementation of the ``LandsIntegration`` interface.
+The API is accessible through an implementation of the ``LandsIntegration`` interface.
 It is recommended to bind this instance to a class variable, if possible.
 ````
 LandsIntegration api = LandsIntegration.of(plugin);
@@ -50,7 +53,7 @@ LandsIntegration api = LandsIntegration.of(plugin);
     ````
 
 2. Checking Natural-Flag States\
-   ``LandWorld`` does check wilderness and claimed land if applicalable. If you want to
+   ``LandWorld`` does check wilderness and claimed land if applicable. If you want to
    limit the check to claimed land, use ``api.getArea(location)`` instead of getting the world.
     ````
     LandWorld world = api.getWorld(world);
