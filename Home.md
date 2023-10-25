@@ -45,7 +45,7 @@ LandsIntegration api = LandsIntegration.of(plugin);
     ````
     LandWorld world = api.getWorld(world);
     if (world != null) { // Lands is enabled in this world
-        if (world.hasFlag(player, location, material, Flags.BLOCK_BREAK, false)) {
+        if (world.hasFlag(api.getLandPlayer(player), location, material, Flags.BLOCK_BREAK, false)) {
             // the player is allowed to break blocks with the given material at the given location
         } else {
             // the player isn't allowed to break this block in wilderness or a claimed land at this position
