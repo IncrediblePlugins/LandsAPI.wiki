@@ -68,6 +68,7 @@ LandsIntegration api = LandsIntegration.of(plugin);
     ````
 3. Registering your own Flags\
    This one is simple as well. Just use the factory methods of the needed flag type's interface: RoleFlag.of(...), NaturalFlag.of(...) etc.
+   Please note that flags need to registered after Lands was loaded, but before Lands enables.
 
     ````
     RoleFlag flag = RoleFlag.of(api, FlagTarget.PLAYER, RoleFlagCategory.ACTION, "flag_name");
