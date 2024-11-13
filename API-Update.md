@@ -1,4 +1,4 @@
-API Quickstart: https://github.com/Angeschossen/Lands/wiki/API
+API Quickstart: https://lands.incredibleplugins.com/wiki/API
 
 Since 6.26.0 the API has changed in some minor, but important ways.
 Mostly methods and classes that have been deprecated for years have been removed.
